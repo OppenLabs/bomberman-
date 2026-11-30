@@ -1,0 +1,28 @@
+{
+  "name": "Bomberman · Salas",
+  "short_name": "Bomberman",
+  "description": "Bomberman con bombas sólidas, mobs, eventos aleatorios, niveles infinitos y salas multijugador por código.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#17122b",
+  "theme_color": "#17122b",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

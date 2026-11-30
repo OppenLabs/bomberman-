@@ -2,8 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="Bomberman con bombas sólidas, mobs, eventos aleatorios, niveles infinitos y salas multijugador por código.">
+<meta name="theme-color" content="#17122b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Bomberman · Salas</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eceaf7;--ink:#1b1530;--panel:#fff;--acc:#d9480f;--line:#c9c2e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -11,12 +18,12 @@
 :root[data-theme="dark"]{--bg:#17122b;--ink:#f3eefc;--panel:#241c40;--acc:#ffd23f;--line:#3b2f66}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 20%,var(--panel),var(--bg));color:var(--ink);font-family:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace;display:flex;justify-content:center;align-items:center;overflow:hidden}
+body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 20%,var(--panel),var(--bg));color:var(--ink);font-family:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace;display:flex;justify-content:center;align-items:center;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.app{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:8px}
-.hud{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:9px;line-height:1.6;width:min(100%,600px);background:linear-gradient(var(--panel),var(--bg));border:2px solid var(--line);border-radius:10px;padding:8px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 0 var(--line)}
+.app{--maxw:1280px;--chrome:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100dvh;padding:calc(6px + env(safe-area-inset-top,0px)) 8px calc(6px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.hud{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;font-size:clamp(8px,1vw,10px);line-height:1.6;width:min(100%,var(--maxw),calc((100dvh - var(--chrome))*600/520));background:linear-gradient(var(--panel),var(--bg));border:2px solid var(--line);border-radius:10px;padding:7px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 0 var(--line)}
 .hud b{color:var(--acc);font-weight:400}
-.stage{position:relative;width:min(100%,600px,calc((100dvh - 190px)*600/520));aspect-ratio:600/520}
+.stage{position:relative;width:min(100%,var(--maxw),calc((100dvh - var(--chrome))*600/520));aspect-ratio:600/520;flex:none}
 canvas{width:100%;height:100%;display:block;border:3px solid var(--ink);border-radius:10px;box-shadow:0 0 0 3px var(--line),0 12px 32px rgba(0,0,0,.5);touch-action:none}
 body.fp canvas,body.fp .stage{cursor:none}
 .ov{position:absolute;inset:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:rgba(20,14,40,.86);color:#f3eefc;padding:16px;border-radius:2px;overflow:auto;z-index:4}
@@ -41,13 +48,30 @@ body.fp canvas,body.fp .stage{cursor:none}
 .evt{position:absolute;left:50%;top:10px;transform:translate(-50%,-24px);opacity:0;transition:opacity .25s,transform .25s;background:rgba(12,6,30,.9);border:2px solid #ffd23f;border-radius:9px;color:#ffd23f;font-size:9px;line-height:1.7;padding:7px 12px;max-width:86%;text-align:center;pointer-events:none;z-index:5;box-shadow:0 0 20px rgba(255,210,63,.35)}
 .evt.show{opacity:1;transform:translate(-50%,0)}
 .evt small{display:block;color:#f3eefc;font-size:7px}
-.touch{display:none;width:min(100%,600px);justify-content:space-between;align-items:center;padding:0 6px}
-@media(hover:none) and (pointer:coarse){.touch{display:flex}.stage{width:min(100%,600px,calc((100dvh - 290px)*600/520))}}
-.dp{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,50px);gap:4px}
-.pad{background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:10px;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none}
+.touch{display:none;width:min(100%,var(--maxw));justify-content:space-between;align-items:center;gap:10px;padding:0 4px;flex:none}
+.dp{display:grid;grid-template-columns:repeat(3,clamp(46px,13vw,58px));grid-template-rows:repeat(2,clamp(46px,13vw,58px));gap:6px;flex:none}
+.pad{background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:12px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:center;padding:0}
 .pad.on{background:var(--acc);color:#1b1530}
 .u{grid-column:2}.l{grid-row:2;grid-column:1}.d{grid-row:2;grid-column:2}.r{grid-row:2;grid-column:3}
-.bomb{width:86px;height:86px;border-radius:50%;font-size:11px}
+.acts{display:flex;flex-direction:column;align-items:center;gap:7px;flex:none}
+.acts .row2{display:flex;gap:7px}
+.sm{width:clamp(48px,14vw,60px);height:clamp(36px,10vw,44px);font-size:9px;letter-spacing:.04em}
+.bomb{width:clamp(80px,23vw,100px);height:clamp(80px,23vw,100px);border-radius:50%;font-size:11px;background:var(--acc);color:#1b1530;border:3px solid var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.bomb.on{background:#fff;color:#1b1530}
+@media(hover:none) and (pointer:coarse){
+ .app{--chrome:300px;gap:6px}
+ .touch{display:flex}
+ .hud{gap:3px 9px;font-size:8px;padding:6px 8px;line-height:1.5}
+}
+@media(hover:none) and (pointer:coarse) and (orientation:landscape){
+ .app{--chrome:104px;display:block;position:relative;padding:0}
+ .hud{position:absolute;top:calc(4px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(94%,760px);z-index:6}
+ .stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,calc((100dvh - 104px)*600/520))}
+ .touch{display:block;position:absolute;inset:0;width:auto;padding:0;pointer-events:none;z-index:7}
+ .touch>*{pointer-events:auto}
+ .dp{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ .acts{position:absolute;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 </head>
@@ -64,8 +88,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <div class="ov" id="ov"></div>
 </div>
 <div class="touch">
-<div class="dp"><button class="pad u" data-k="U">▲</button><button class="pad l" data-k="L">◀</button><button class="pad d" data-k="D">▼</button><button class="pad r" data-k="R">▶</button></div>
-<button class="pad" data-k="T" style="width:64px;height:50px;font-size:9px">VISTA</button><button class="pad bomb" data-k="X">BOMBA</button>
+<div class="dp"><button class="pad u" data-k="U" aria-label="Arriba">▲</button><button class="pad l" data-k="L" aria-label="Izquierda">◀</button><button class="pad d" data-k="D" aria-label="Abajo">▼</button><button class="pad r" data-k="R" aria-label="Derecha">▶</button></div>
+<div class="acts">
+<div class="row2"><button class="pad sm" data-k="P" aria-label="Pausa">II</button><button class="pad sm" data-k="T" aria-label="Cambiar vista">VISTA</button></div>
+<button class="pad bomb" data-k="X" aria-label="Poner bomba">BOMBA</button>
+</div>
 </div>
 </main>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -75,7 +102,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
    ============================================================ */
 const W=15,H=13,T=40;
 const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
-const RS=Math.min(2,Math.max(1.5,window.devicePixelRatio||1));
+const RS=Math.min(2.5,Math.max(2,window.devicePixelRatio||1));
 cv.width=Math.round(600*RS);cv.height=Math.round(520*RS);
 cx.setTransform(RS,0,0,RS,0,0);
 cx.imageSmoothingEnabled=true;
@@ -147,7 +174,7 @@ function initDemo(){
 function buildLevel(){
  theme=choice(THEMES);
  const open=Math.random()<.22;
- const density=clamp(.38+lvl*.012+(players.length-1)*.02,.38,.56);
+ const density=clamp(.36+lvl*.014+(players.length-1)*.02,.36,.62);
  g=new Array(W*H).fill(0);bombs=[];flames=[];ens=[];items={};doorOn=false;
  fx={fury:0,freeze:0,blackout:0,shake:0};
  smooth.clear();
@@ -188,10 +215,10 @@ function buildLevel(){
   items[key(x,y)]={t:r<.38?'B':r<.72?'F':'S',rev:false};
  }
  /* mobs: más variedad y cantidad según nivel y jugadores */
- const count=Math.min(2+lvl+(players.length-1)*2,16);
+ const count=Math.min(3+Math.floor(lvl*1.3)+(players.length-1)*2,18);
  for(let i=0;i<count;i++)spawnEnemy(true);
- time=180;
- eventT=Math.max(10,20-lvl);
+ time=Math.max(100,180-(lvl-1)*5);
+ eventT=Math.max(8,18-lvl);
  for(const pl of players){
   const s=SPAWNS[pl.slot%4];
   pl.x=s[0]+.5;pl.y=s[1]+.5;pl.inv=2.5;pl.dead=0;
@@ -209,8 +236,9 @@ function chooseMob(){
 }
 function makeEnemy(type,x,y){
  const st=MOBS[type];
+ const hp=st.hp+(type==='brute'?Math.floor(lvl/8):0);
  return {id:'e'+(enemySeq++),type,tx:x,ty:y,nx:x,ny:y,t:1,dx:0,dy:0,
-  sp:st.sp*(1+Math.min(lvl,12)*.05),hp:st.hp,maxHp:st.hp,dead:false,flash:0};
+  sp:st.sp*(1+Math.min(lvl,20)*.055),hp,maxHp:hp,dead:false,flash:0};
 }
 function spawnEnemy(initial){
  for(let tries=0;tries<400;tries++){
@@ -488,7 +516,7 @@ function triggerEvent(){
  ev.fn();
  showEvent(ev.name,ev.desc);
  if(net.mode==='host')broadcast({t:'event',name:ev.name,desc:ev.desc});
- eventT=Math.max(9,24-lvl*1.1)+R(6);
+ eventT=Math.max(8,22-lvl*1.3)+R(5);
 }
 
 /* ---------- simulación ---------- */
@@ -869,15 +897,20 @@ function showOverlay(html){
 }
 function hideOverlay(){$('ov').className='ov off'}
 function showMenu(){
+ const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
  showOverlay('<h1>BOMBERMAN</h1>'+
   '<p>Coloca bombas, rompe bloques y elimina a todos los enemigos. Después entra por la puerta.</p>'+
   '<div class="menu">'+
    '<button data-act="solo">1 Jugador</button>'+
    '<button class="alt" data-act="host">Crear sala</button>'+
    '<button class="ghost" data-act="join">Unirse a sala</button>'+
+   '<button class="ghost" data-act="fullscreen">Pantalla completa</button>'+
   '</div>'+
-  '<p class="tiny">Bombas sólidas · eventos de dificultad · 5 tipos de mobs · niveles aleatorios<br>'+
-  'Mover: flechas/WASD · Bomba: espacio · T: 2D/1.ª persona · P: pausa</p>');
+  '<p class="tiny">Bombas sólidas · eventos de dificultad · 5 tipos de mobs · niveles infinitos<br>'+
+  (touch
+    ? 'Móvil: cruceta para mover · <b style="color:#ffd23f">doble toque</b> en el tablero para poner bomba · VISTA para 1.ª persona'
+    : 'Mover: flechas/WASD · Bomba: espacio · T: 2D/1.ª persona · P: pausa · F: pantalla completa')+
+  '</p>');
 }
 function joinScreenHTML(code,status){
  return '<h1>Unirse a sala</h1>'+
@@ -990,6 +1023,8 @@ addEventListener('keydown',e=>{
   else if(state==='menu')startSolo();
  }else if(e.key==='t'||e.key==='T'||e.code==='KeyT'){
   e.preventDefault();if(!e.repeat)toggleView();
+ }else if(e.key==='f'||e.key==='F'||e.code==='KeyF'){
+  e.preventDefault();if(!e.repeat)toggleFullscreen();
  }else if(e.key==='p'||e.key==='P'||e.key==='Escape'){
   pause();
  }
@@ -1024,6 +1059,7 @@ $('ov').addEventListener('click',e=>{
  else if(act==='rematch')rematch();
  else if(act==='next')nextLevel();
  else if(act==='resume')pause();
+ else if(act==='fullscreen')toggleFullscreen();
  else if(act==='leave'||act==='menu')leaveRoom();
 });
 $('ov').addEventListener('keydown',e=>{
@@ -1040,19 +1076,47 @@ document.querySelectorAll('.pad').forEach(b=>{
   e.preventDefault();b.classList.add('on');
   if(k==='X')bombPressed();
   else if(k==='T')toggleView();
+  else if(k==='P')pause();
   else{
    const kk=(fp&&(k==='L'||k==='R'))?(k==='L'?'AL':'AR'):k;
-   keys[kk]=true;pref=(kk==='L'||kk==='R'||kk==='AL'||kk==='AR')?'h':'v';
+   keys[kk]=true;pref=(kk==='L'||k==='R'||kk==='AL'||kk==='AR')?'h':'v';
   }
  });
  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{
   b.classList.remove('on');
-  if(k!=='X'&&k!=='T'){
+  if(k!=='X'&&k!=='T'&&k!=='P'){
    if(k==='L'||k==='R'){keys.L=false;keys.R=false;keys.AL=false;keys.AR=false}
    else keys[k]=false;
   }
  }));
 });
+
+/* gestos táctiles: arrastrar para mirar en 1.ª persona y doble toque para bomba */
+let touchStart=null,lastTapT=0,lastTapX=0,lastTapY=0;
+cv.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch')return;
+ touchStart={id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now()};
+});
+cv.addEventListener('pointermove',e=>{
+ if(!touchStart||e.pointerId!==touchStart.id)return;
+ const dx=e.clientX-touchStart.lx;
+ if(fp&&state==='play'&&dx){ang+=dx*.007;face=[Math.cos(ang),Math.sin(ang)]}
+ touchStart.lx=e.clientX;touchStart.ly=e.clientY;
+});
+cv.addEventListener('pointerup',e=>{
+ if(!touchStart||e.pointerId!==touchStart.id)return;
+ const dur=performance.now()-touchStart.t;
+ const moved=Math.hypot(e.clientX-touchStart.x,e.clientY-touchStart.y);
+ touchStart=null;
+ if(dur>320||moved>12)return;
+ const now=performance.now();
+ if(now-lastTapT<340&&Math.hypot(e.clientX-lastTapX,e.clientY-lastTapY)<48){
+  bombPressed();lastTapT=0;
+ }else{
+  lastTapT=now;lastTapX=e.clientX;lastTapY=e.clientY;
+ }
+});
+cv.addEventListener('pointercancel',()=>{touchStart=null});
 
 /* ---------- primera persona / ratón ---------- */
 let locked=false,lockFailed=false,mouseIn=false,lastMX=0;
@@ -1107,6 +1171,18 @@ function pause(){
  }else if(state==='pause'){
   state='play';hideOverlay();
  }
+}
+function toggleFullscreen(){
+ try{
+  if(!document.fullscreenElement){
+   const el=document.documentElement;
+   const r=(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);
+   if(r&&r.catch)r.catch(()=>{});
+  }else{
+   const r=(document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);
+   if(r&&r.catch)r.catch(()=>{});
+  }
+ }catch(e){}
 }
 function clientTick(dt){
  if(state!=='play'||net.mode!=='client')return;
